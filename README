@@ -1,0 +1,84 @@
+
+# README.md
+# Telegram Admin Contact Bot
+
+Bu bot adminlar bilan bog'lanish imkonini beruvchi Telegram bot. Har bir foydalanuvchi uchun shaxsiy link yaratiladi va bu link orqali anonim xabarlar yuborish mumkin.
+
+## Xususiyatlari
+
+- ✅ Har bir foydalanuvchi uchun shaxsiy bog'lanish linki
+- ✅ Anonim xabar yuborish (oddiy foydalanuvchilar uchun)
+- ✅ Premium foydalanuvchilar uchun xabar yuboruvchi ma'lumotlarini ko'rsatish
+- ✅ SQLite ma'lumotlar bazasi
+- ✅ FastAPI va Aiogram asosida
+- ✅ Kengaytirishga ochiq arxitektura
+
+## O'rnatish
+
+1. Kerakli kutubxonalarni o'rnating:
+```bash
+pip install -r requirements.txt
+```
+
+2. `.env` faylini yarating va kerakli ma'lumotlarni kiriting:
+```env
+BOT_TOKEN=your_bot_token_here
+BOT_USERNAME=your_bot_username_here
+DATABASE_PATH=bot.db
+DEBUG=False
+```
+
+3. Admin ID larini `bot/handlers/admin.py` faylida sozlang:
+```python
+ADMIN_IDS = [123456789]  # O'z admin ID laringizni qo'shing
+```
+
+4. Botni ishga tushiring:
+```bash
+python main.py
+```
+
+## Foydalanish
+
+### Foydalanuvchilar uchun:
+- `/start` - Botni ishga tushirish
+- `/link` - O'z bog'lanish linkini yaratish
+
+### Adminlar uchun:
+- `/admin` - Admin panel
+- `/setpremium <user_id>` - Premium status berish
+- `/removepremium <user_id>` - Premium statusni olish
+- `/userinfo <user_id>` - Foydalanuvchi ma'lumotlari
+
+## Fayl strukturasi
+
+```
+├── main.py              # Asosiy fayl
+├── config.py            # Konfiguratsiya
+├── bot/
+│   ├── __init__.py
+│   ├── bot.py           # Bot sozlamalari
+│   ├── database.py      # Ma'lumotlar bazasi
+│   └── handlers/        # Handler modullar
+│       ├── __init__.py
+│       ├── start.py     # Start handler
+│       ├── link.py      # Link handler
+│       ├── message.py   # Xabar handler
+│       └── admin.py     # Admin handler
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## Kengaytirish
+
+Yangi funksiyalar qo'shish uchun:
+
+1. Yangi handler yarating `bot/handlers/` papkasida
+2. Uni `bot/handlers/__init__.py` ga qo'shing
+3. `bot/bot.py` da ro'yxatga oling
+
+## Litsenziya
+
+MIT
